@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>skot · 作品集</title>
+<meta name="description" content="skot 的作品集：运维数据工具、网页工具、桌面应用，打开就能试用。" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23178a45'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>s</text></svg>" />
+<style>
+:root{--g:#178a45;--g2:#1fa855;--g-bg:#eaf6ee;--g-line:#cfe9d8;--ink:#14231a;--ink2:#4c5d52;--ink3:#7a8a80;--bg:#f6f9f7;--card:#fff;--line:#e2e9e4;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--g)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:10;background:rgba(246,249,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal}
+nav{display:flex;gap:18px;margin-left:auto;font-size:15px}
+nav a{color:var(--ink2);text-decoration:none}
+nav a:hover{color:var(--g)}
+.lang{border:1px solid var(--g-line);background:var(--g-bg);color:var(--g);border-radius:999px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:42px;line-height:1.2;margin:0 0 14px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--g)}
+.hero p.lead{font-size:18px;color:var(--ink2);margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--g);font-size:15px}
+.btn.solid{background:var(--g);color:#fff}
+.btn.solid:hover{background:var(--g2)}
+.btn.line{color:var(--g);background:#fff}
+.btn.line:hover{background:var(--g-bg)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 12px;text-align:center}
+.stat b{display:block;font-size:34px;color:var(--g);line-height:1.1}
+.stat span{font-size:13px;color:var(--ink2)}
+.stats .note{grid-column:1/-1;font-size:13px;color:var(--ink3);text-align:center}
+section{padding:36px 0}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--ink2);margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--g-line);transform:translateY(-2px)}
+.shot{display:block;aspect-ratio:16/10;background:#0f1612;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cat{font-size:12px;color:var(--g);background:var(--g-bg);border-radius:6px;padding:2px 8px;align-self:flex-start;font-weight:600}
+.card h3{margin:0;font-size:20px}
+.card p{margin:0;color:var(--ink2)}
+.card ul{margin:0;padding-left:0;list-style:none;font-size:14.5px;color:var(--ink2)}
+.card li{padding-left:20px;position:relative;margin:3px 0}
+.card li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--g2)}
+.tech{display:flex;gap:6px;flex-wrap:wrap}
+.tech span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--ink2)}
+.acts{display:flex;gap:10px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.acts .btn{padding:7px 14px;font-size:14px}
+.lock{font-size:12.5px;color:var(--ink3)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+.m:hover{border-color:var(--g)}
+.m b{font-size:16px}
+.m b::after{content:" →";color:var(--g)}
+.m span{font-size:14px;color:var(--ink2)}
+.m small{font-size:12px;color:var(--ink3);margin-top:auto}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sk h4{margin:0 0 8px;font-size:15px;color:var(--g)}
+.sk p{margin:0;font-size:14px;color:var(--ink2)}
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;counter-reset:n}
+.how div{background:var(--g-bg);border:1px solid var(--g-line);border-radius:12px;padding:16px;font-size:14.5px;color:var(--ink2)}
+.how b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+footer{border-top:1px solid var(--line);padding:28px 0 60px;color:var(--ink3);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;background:var(--g);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(23,138,69,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}
+[hidden]{display:none!important}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding:36px 0 20px;gap:24px}
+  .hero h1{font-size:32px}
+  .grid{grid-template-columns:1fr}
+  nav{display:none}
+  header.top .lang{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><i>s</i><span>skot</span></a>
+  <nav>
+    <a href="#works" data-t="nav_works"></a>
+    <a href="#more" data-t="nav_more"></a>
+    <a href="#skills" data-t="nav_skills"></a>
+    <a href="https://github.com/skot-chen">GitHub</a>
+  </nav>
+  <button class="lang" id="lang" type="button">EN</button>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1 data-t="hero_h" data-html></h1>
+      <p class="lead" data-t="hero_p"></p>
+      <div class="btns">
+        <a class="btn solid" href="#works" data-t="hero_b1"></a>
+        <a class="btn line" href="https://github.com/skot-chen" data-t="hero_b2"></a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>13</b><span data-t="st1"></span></div>
+      <div class="stat"><b>8</b><span data-t="st2"></span></div>
+      <div class="stat"><b>3</b><span data-t="st3"></span></div>
+      <div class="note" data-t="st_note"></div>
+    </div>
+  </div>
+
+  <section id="works">
+    <h2 data-t="w_h"></h2>
+    <p class="sub" data-t="w_p"></p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="more">
+    <h2 data-t="m_h"></h2>
+    <p class="sub" data-t="m_p"></p>
+    <div class="mini" id="mini"></div>
+  </section>
+
+  <section id="skills">
+    <h2 data-t="s_h"></h2>
+    <p class="sub" data-t="s_p"></p>
+    <div class="skills" id="sk"></div>
+  </section>
+
+  <section id="how">
+    <h2 data-t="h_h"></h2>
+    <p class="sub" data-t="h_p"></p>
+    <div class="how" id="howl"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 skot</span>
+  <a href="https://github.com/skot-chen">GitHub</a>
+  <a href="https://kuake.qzz.io">Blog</a>
+  <span data-t="foot"></span>
+</div></footer>
+
+<button class="totop" id="totop" type="button" data-t-aria="top">↑</button>
+
+<script>
+const T = {
+  nav_works: ['精选作品', 'Featured'], nav_more: ['更多作品', 'More'], nav_skills: ['技能', 'Skills'],
+  hero_h: ['做<em>小而顺手</em>的工具<br>把重复的活交给程序', 'I build <em>small, practical</em> tools<br>that take over repetitive work'],
+  hero_p: ['运维数据整理、网页工具、桌面应用。每个作品都能直接打开试用，代码全部公开。',
+    'Ops data tools, web apps and desktop apps. Every project can be tried right away, and all the code is public.'],
+  hero_b1: ['看作品 ↓', 'See the work ↓'], hero_b2: ['GitHub 主页', 'GitHub profile'],
+  st1: ['个作品', 'projects'], st2: ['个打开就能用', 'run in the browser'], st3: ['个平台', 'platforms'],
+  st_note: ['Web · Windows · macOS', 'Web · Windows · macOS'],
+  w_h: ['精选作品', 'Featured work'],
+  w_p: ['点截图或按钮就能打开。示例数据都是虚构的。', 'Click a screenshot or button to open it. All sample data is made up.'],
+  m_h: ['更多作品', 'More projects'], m_p: ['学习工具和小应用，同样可以直接打开。', 'Learning tools and small apps — also ready to open.'],
+  s_h: ['技能', 'Skills'], s_p: ['在上面这些作品里实际用到的。', 'Used for real in the projects above.'],
+  h_h: ['我做工具的方式', 'How I build'], h_p: ['每个作品都按这四条来做。', 'Every project follows these four rules.'],
+  foot: ['本页所有截图来自真实作品。', 'All screenshots are from the real apps.'],
+  all: ['全部', 'All'], ops: ['运维与数据', 'Ops & data'], web: ['网页工具', 'Web tools'], desk: ['桌面应用', 'Desktop apps'],
+  try: ['在线试用', 'Try it'], demo: ['在线演示', 'Live demo'], dl: ['下载', 'Download'], code: ['源码', 'Code'],
+  lock: ['在线演示需要密码；上面的截图是真实界面', 'The live demo needs a password; the screenshot shows the real app'],
+  top: ['回到顶部', 'Back to top'],
+};
+
+const works = [
+  { id: 'ops-desk', cat: 'ops', img: 'img/ops-desk.png', link: 'https://skot-chen.github.io/ops-desk/', act: 'demo', locked: true,
+    t: ['运维工作台 · Ops Desk', 'Ops Desk'],
+    d: ['把日常运维流程装进一个网页：导入工单台账，自动出报表、看板、跟进和预警。', 'An everyday ops workflow in one web page: import ticket ledgers, get reports, dashboards, follow-ups and alerts.'],
+    h: [['7 个环节：熟悉产品、查方法、写文档、数据分析、带教、跟进、预警', '7 stages: product notes, troubleshooting search, docs, analysis, onboarding, follow-up, alerts'],
+        ['日报 / 周报 / 月报一键生成，3D 趋势看板可拖动旋转', 'Daily / weekly / monthly reports in one click; a draggable 3D trend chart'],
+        ['可选接入 AI，密钥只存在浏览器，发送前自动打码', 'Optional AI with keys kept in the browser and data masked before sending']],
+    tech: ['JavaScript', 'Canvas 3D', '中/EN', 'Zero dependencies'] },
+  { id: 'log-kb-lite', cat: 'ops', img: 'img/log-kb-lite.png', link: 'https://skot-chen.github.io/log-kb-lite/', act: 'try', code: 'https://github.com/skot-chen/log-kb-lite',
+    t: ['日志分析 · log-kb-lite', 'Log analyzer · log-kb-lite'],
+    d: ['导入知识库和日志，按关键字自动归类，逐条验收后导出。', 'Import a knowledge base and logs, auto-classify by keyword, review each line and export.'],
+    h: [['4 步流程：导入语料 → 配置分类 → 分析 → 验收导出 CSV', '4 steps: import notes → set categories → analyze → review and export CSV'],
+        ['每条日志自动关联知识库里的处理方法', 'Each log line is linked to a matching fix from the knowledge base'],
+        ['数据不出浏览器；也提供 Docker 部署版', 'Data stays in the browser; a Docker version is included']],
+    tech: ['Python', 'JavaScript', 'Docker'] },
+  { id: 'ticket', cat: 'ops', img: 'img/ticket-governance.png', link: 'https://skot-chen.github.io/ticket-governance-demo/dashboard/', act: 'try', code: 'https://github.com/skot-chen/ticket-governance-demo',
+    t: ['工单治理看板', 'Ticket governance dashboard'],
+    d: ['拖入 Excel 工单表，自动算时长和超时，给出 KPI 和改进建议。', 'Drop in an Excel ticket sheet to get durations, SLA breaches, KPIs and improvement ideas.'],
+    h: [['11 字段标准模板，自动计算处理时长和 SLA 超时', '11-field template; resolution time and SLA breaches calculated automatically'],
+        ['帕累托 TOP3、P0 / P1 / P2 优先级矩阵', 'Pareto top 3 and a P0 / P1 / P2 priority matrix'],
+        ['可导出一页 PDF 或 PNG，直接用于汇报', 'Export a one-page PDF or PNG, ready for a meeting']],
+    tech: ['JavaScript', 'Excel', 'KPI · SLA'] },
+  { id: 'clip-saver', cat: 'desk', img: 'img/clip-saver.jpg', link: 'https://skot-chen.github.io/clip-saver/', act: 'dl', code: 'https://github.com/skot-chen/clip-saver',
+    t: ['ClipSaver', 'ClipSaver'],
+    d: ['贴一个 X / Threads 帖子链接，找出里面所有视频，选好清晰度保存。', 'Paste an X / Threads link, find every video in the post, pick a quality and save.'],
+    h: [['一帖多个视频、引用帖里的视频都能分开识别', 'Handles several videos per post and videos inside quoted posts'],
+        ['Windows 和 macOS 安装包各约 12 MB，不用另装其他东西', 'About 12 MB for Windows or macOS, nothing else to install'],
+        ['GitHub Actions 自动打包发布', 'Built and released automatically with GitHub Actions']],
+    tech: ['Python', 'Windows · macOS', 'GitHub Actions'] },
+  { id: 'bilingual-board', cat: 'web', img: 'img/bilingual-board.png', link: 'https://skot-chen.github.io/bilingual-board/', act: 'try', code: 'https://github.com/skot-chen/bilingual-board',
+    t: ['双语聊天板 · bilingual-board', 'Bilingual Board'],
+    d: ['说中文和说英文的两个人共用一台电脑聊天，边聊边学。', 'A chat board for a Chinese and an English speaker sharing one computer — learn while you talk.'],
+    h: [['自动翻译，英文消息用红笔标出错误', 'Automatic translation, with red-pen corrections on English messages'],
+        ['生词本、常用句、语音输入', 'Vocabulary list, quick phrases and voice input'],
+        ['网页版打开就能用；也有 Windows / macOS 本地版', 'Works in the browser; local Windows / macOS versions too']],
+    tech: ['Node.js', 'JavaScript', 'Windows · macOS'] },
+  { id: 'ops-drills', cat: 'web', img: 'img/ops-drills.png', link: 'https://skot-chen.github.io/ops-drills/', act: 'try', code: 'https://github.com/skot-chen/ops-drills',
+    t: ['Ops Drills', 'Ops Drills'],
+    d: ['在浏览器里写 Python，写完自动判对错，按运维场景出题。', 'Write Python in the browser and get it checked instantly, with ops-style exercises.'],
+    h: [['学 → 改 → 猜 → 默写，四步练一个知识点', 'Learn → modify → predict → recall, four steps per topic'],
+        ['Python 在 Web Worker 里运行，死循环也能随时停', 'Python runs in a Web Worker, so even an endless loop can be stopped'],
+        ['间隔复习、打卡、收藏、中英切换', 'Spaced review, streaks, favourites, Chinese / English']],
+    tech: ['Python', 'Pyodide', 'Web Worker'] },
+];
+
+const more = [
+  { t: 'cat-clock', d: ['两只桌面猫，显示两个城市的时间，到点提醒通话', 'Two desktop cats showing two cities’ time, with call reminders'], k: 'Tauri · Rust · Win/Mac', u: 'https://github.com/skot-chen/cat-clock' },
+  { t: 'OpenCodeCat', d: ['菜单栏像素小猫，顺手看一眼 AI 用量', 'A pixel cat in the menu bar that shows AI usage'], k: 'Swift · macOS', u: 'https://skot-chen.github.io/OpenCodeCat/' },
+  { t: 'modelscope-balance', d: ['大模型 API 多 Key 负载均衡', 'Load balancing across several LLM API keys'], k: 'Go · Docker', u: 'https://github.com/skot-chen/modelscope-balance' },
+  { t: 'Daily Words', d: ['背单词：默写、听写、间隔复习', 'Vocabulary: spelling, dictation, spaced review'], k: 'JavaScript', u: 'https://skot-chen.github.io/daily-words/' },
+  { t: 'Daily Reading', d: ['英语听力和翻译：标记、跟读、回放、复习', 'Listening and translation: mark, repeat, replay, review'], k: 'JavaScript · Python', u: 'https://skot-chen.github.io/daily-reading/' },
+  { t: 'Deal Chinese', d: ['商务中文：数字、报价、砍价、打电话', 'Business Mandarin: numbers, prices, bargaining, calls'], k: 'JavaScript', u: 'https://skot-chen.github.io/deal-chinese/' },
+  { t: 'HSK1 Tandem', d: ['30 分钟中英互教课：拼音、汉字、课文、复习', '30-minute Chinese ⇄ English tandem lessons with review'], k: 'JavaScript', u: 'https://skot-chen.github.io/hsk1-tandem/' },
+];
+
+const skills = [
+  [['运维数据', 'Ops data'], ['工单台账整理、KPI / SLA 统计、日报周报、告警规则、日志归类', 'Ticket ledgers, KPI / SLA stats, reports, alert rules, log classification']],
+  [['网页开发', 'Web'], ['JavaScript、HTML / CSS、Canvas 3D、Web Worker、PWA、零依赖单页应用', 'JavaScript, HTML / CSS, Canvas 3D, Web Workers, PWAs, zero-dependency apps']],
+  [['后端与脚本', 'Backend & scripts'], ['Python、Go、Node.js、数据处理与自动化脚本', 'Python, Go, Node.js, data processing and automation']],
+  [['桌面应用', 'Desktop'], ['Tauri + Rust、Swift（macOS）、Python 打包成 exe / dmg', 'Tauri + Rust, Swift (macOS), Python packaged as exe / dmg']],
+  [['部署与工具链', 'Delivery'], ['Docker、GitHub Actions 自动打包发布、GitHub Pages', 'Docker, GitHub Actions builds and releases, GitHub Pages']],
+  [['AI 应用', 'AI'], ['接入大模型做翻译、纠错、处理建议；密钥只留本地，发送前打码', 'LLMs for translation, corrections and suggestions; local keys, masked data']],
+];
+
+const how = [
+  [['先解决真问题', 'Start from a real problem'], ['每个工具都来自自己或身边人每天要做的事。', 'Each tool comes from a task someone does every day.']],
+  [['打开就能用', 'Open and use'], ['尽量不用安装，浏览器打开即可，也照顾手机。', 'No install where possible — it opens in a browser and works on phones.']],
+  [['数据留在本地', 'Data stays local'], ['导入的表格和日志只在浏览器里处理，不上传。', 'Imported sheets and logs are processed in the browser, never uploaded.']],
+  [['交付前自测', 'Tested before delivery'], ['每次发布都有自动检查，并在真实页面里点一遍。', 'Every release has automated checks and a hands-on run in the real app.']],
+];
+
+let lang = localStorage.getItem('pf-lang') || (navigator.language.startsWith('zh') ? 0 : 1);
+lang = +lang;
+let filter = 'all';
+const L = (pair) => pair[lang];
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+function render() {
+  document.documentElement.lang = lang ? 'en' : 'zh-CN';
+  document.title = lang ? 'skot · Portfolio' : 'skot · 作品集';
+  document.querySelectorAll('[data-t]').forEach((el) => {
+    const v = L(T[el.dataset.t]);
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('[data-t-aria]').forEach((el) => el.setAttribute('aria-label', L(T[el.dataset.tAria])));
+  document.getElementById('lang').textContent = lang ? '中文' : 'EN';
+
+  document.getElementById('chips').innerHTML = ['all', 'ops', 'web', 'desk'].map((c) =>
+    `<button class="chip" type="button" data-c="${c}" aria-pressed="${c === filter}">${L(T[c])}</button>`).join('');
+
+  document.getElementById('grid').innerHTML = works.map((w) => `
+    <article class="card" data-cat="${w.cat}" ${filter !== 'all' && filter !== w.cat ? 'hidden' : ''}>
+      <a class="shot" href="${w.link}" target="_blank" rel="noopener"><img src="${w.img}" alt="${esc(L(w.t))}" loading="lazy"></a>
+      <div class="body">
+        <span class="cat">${L(T[w.cat])}</span>
+        <h3>${esc(L(w.t))}</h3>
+        <p>${esc(L(w.d))}</p>
+        <ul>${w.h.map((x) => `<li>${esc(L(x))}</li>`).join('')}</ul>
+        <div class="tech">${w.tech.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
+        <div class="acts">
+          <a class="btn solid" href="${w.link}" target="_blank" rel="noopener">${L(T[w.act])} ↗</a>
+          ${w.code ? `<a class="btn line" href="${w.code}" target="_blank" rel="noopener">${L(T.code)}</a>` : ''}
+        </div>
+        ${w.locked ? `<span class="lock">🔒 ${L(T.lock)}</span>` : ''}
+      </div>
+    </article>`).join('');
+
+  document.getElementById('mini').innerHTML = more.map((m) => `
+    <a class="m" href="${m.u}" target="_blank" rel="noopener"><b>${esc(m.t)}</b><span>${esc(L(m.d))}</span><small>${esc(m.k)}</small></a>`).join('');
+  document.getElementById('sk').innerHTML = skills.map(([h, p]) => `<div class="sk"><h4>${L(h)}</h4><p>${esc(L(p))}</p></div>`).join('');
+  document.getElementById('howl').innerHTML = how.map(([h, p]) => `<div><b>${L(h)}</b>${esc(L(p))}</div>`).join('');
+}
+
+document.getElementById('lang').onclick = () => { lang = 1 - lang; localStorage.setItem('pf-lang', lang); render(); };
+document.getElementById('chips').onclick = (e) => {
+  const b = e.target.closest('[data-c]'); if (!b) return;
+  filter = b.dataset.c; render();
+};
+const toTop = document.getElementById('totop');
+addEventListener('scroll', () => toTop.classList.toggle('on', scrollY > 600), { passive: true });
+toTop.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+render();
+</script>
+</body>
+</html>
